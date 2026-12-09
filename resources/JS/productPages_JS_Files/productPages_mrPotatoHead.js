@@ -365,173 +365,30 @@ document.addEventListener("DOMContentLoaded", () => {
  *
  */
 
-// Increment functions
-function incrementProductCountOne() {
-  const productCountOne = document.getElementById("productCountOne");
-  const currentCount = parseInt(productCountOne.textContent);
-  productCountOne.textContent = currentCount + 1;
-}
+(function () {
+  const productCountNames = [
+    "One", "Two", "Three", "Four", "Five", "Six",
+    "Seven", "Eight", "Nine", "Ten", "Eleven",
+  ];
 
-function incrementProductCountTwo() {
-  const productCountTwo = document.getElementById("productCountTwo");
-  const currentCount = parseInt(productCountTwo.textContent);
-  productCountTwo.textContent = currentCount + 1;
-}
+  function changeProductCount(name, change) {
+    const countElement = document.getElementById(`productCount${name}`);
+    const currentCount = parseInt(countElement.textContent);
 
-function incrementProductCountThree() {
-  const productCountThree = document.getElementById("productCountThree");
-  const currentCount = parseInt(productCountThree.textContent);
-  productCountThree.textContent = currentCount + 1;
-}
-
-function incrementProductCountFour() {
-  const productCountFour = document.getElementById("productCountFour");
-  const currentCount = parseInt(productCountFour.textContent);
-  productCountFour.textContent = currentCount + 1;
-}
-
-function incrementProductCountFive() {
-  const productCountFive = document.getElementById("productCountFive");
-  const currentCount = parseInt(productCountFive.textContent);
-  productCountFive.textContent = currentCount + 1;
-}
-
-function incrementProductCountSix() {
-  const productCountSix = document.getElementById("productCountSix");
-  const currentCount = parseInt(productCountSix.textContent);
-  productCountSix.textContent = currentCount + 1;
-}
-
-function incrementProductCountSeven() {
-  const productCountSeven = document.getElementById("productCountSeven");
-  const currentCount = parseInt(productCountSeven.textContent);
-  productCountSeven.textContent = currentCount + 1;
-}
-
-function incrementProductCountEight() {
-  const productCountEight = document.getElementById("productCountEight");
-  const currentCount = parseInt(productCountEight.textContent);
-  productCountEight.textContent = currentCount + 1;
-}
-
-function incrementProductCountNine() {
-  const productCountNine = document.getElementById("productCountNine");
-  const currentCount = parseInt(productCountNine.textContent);
-  productCountNine.textContent = currentCount + 1;
-}
-
-function incrementProductCountTen() {
-  const productCountTen = document.getElementById("productCountTen");
-  const currentCount = parseInt(productCountTen.textContent);
-  productCountTen.textContent = currentCount + 1;
-}
-
-function incrementProductCountEleven() {
-  const productCountEleven = document.getElementById("productCountEleven");
-  const currentCount = parseInt(productCountEleven.textContent);
-  productCountEleven.textContent = currentCount + 1;
-}
-
-// Decrement functions
-function decrementProductCountOne() {
-  const productCountOne = document.getElementById("productCountOne");
-  const currentCount = parseInt(productCountOne.textContent);
-  if (currentCount > 1) {
-    productCountOne.textContent = currentCount - 1;
+    if (change > 0 || currentCount > 1) {
+      countElement.textContent = currentCount + change;
+    }
   }
-}
 
-function decrementProductCountTwo() {
-  const productCountTwo = document.getElementById("productCountTwo");
-  const currentCount = parseInt(productCountTwo.textContent);
-  if (currentCount > 1) {
-    productCountTwo.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountThree() {
-  const productCountThree = document.getElementById("productCountThree");
-  const currentCount = parseInt(productCountThree.textContent);
-  if (currentCount > 1) {
-    productCountThree.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountFour() {
-  const productCountFour = document.getElementById("productCountFour");
-  const currentCount = parseInt(productCountFour.textContent);
-  if (currentCount > 1) {
-    productCountFour.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountFive() {
-  const productCountFive = document.getElementById("productCountFive");
-  const currentCount = parseInt(productCountFive.textContent);
-  if (currentCount > 1) {
-    productCountFive.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountSix() {
-  const productCountSix = document.getElementById("productCountSix");
-  const currentCount = parseInt(productCountSix.textContent);
-  if (currentCount > 1) {
-    productCountSix.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountSeven() {
-  const productCountSeven = document.getElementById("productCountSeven");
-  const currentCount = parseInt(productCountSeven.textContent);
-  if (currentCount > 1) {
-    productCountSeven.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountEight() {
-  const productCountEight = document.getElementById("productCountEight");
-  const currentCount = parseInt(productCountEight.textContent);
-  if (currentCount > 1) {
-    productCountEight.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountNine() {
-  const productCountNine = document.getElementById("productCountNine");
-  const currentCount = parseInt(productCountNine.textContent);
-  if (currentCount > 1) {
-    productCountNine.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountTen() {
-  const productCountTen = document.getElementById("productCountTen");
-  const currentCount = parseInt(productCountTen.textContent);
-  if (currentCount > 1) {
-    productCountTen.textContent = currentCount - 1;
-  }
-}
-
-function decrementProductCountEleven() {
-  const productCountEleven = document.getElementById("productCountEleven");
-  const currentCount = parseInt(productCountEleven.textContent);
-  if (currentCount > 1) {
-    productCountEleven.textContent = currentCount - 1;
-  }
-}
-
-/**
- *
- *
- *
- *
- *
- *
- *
- *
- *
- */
+  productCountNames.forEach((name) => {
+    window[`incrementProductCount${name}`] = function () {
+      changeProductCount(name, 1);
+    };
+    window[`decrementProductCount${name}`] = function () {
+      changeProductCount(name, -1);
+    };
+  });
+})();
 
 /**
  *
