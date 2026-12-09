@@ -37,13 +37,16 @@
     previewImages.forEach((previewImage) => {
       if (!previewImage) return;
 
-      previewImage.addEventListener("mouseover", () => {
+      const showPreview = () => {
         const source = previewImage.getAttribute("src");
         mainImage.setAttribute("src", source);
         magnifier.style.backgroundImage = `url('${source}')`;
         magnifier.style.display = "none";
         magnifierTwo.style.display = "none";
-      });
+      };
+
+      previewImage.addEventListener("mouseover", showPreview);
+      previewImage.addEventListener("click", showPreview);
     });
 
     window.zoomIn = function (event) {
