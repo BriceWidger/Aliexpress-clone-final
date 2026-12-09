@@ -1,1 +1,0 @@
-// This file is now empty. Responsive summary tab logic has been merged into shoppingCart.js

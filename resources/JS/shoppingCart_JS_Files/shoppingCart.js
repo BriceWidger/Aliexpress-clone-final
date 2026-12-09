@@ -112,7 +112,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-// --- Begin Responsive Summary Tab Logic (migrated from shoppingCartTab.js) ---
+// Responsive summary tab logic
 document.addEventListener("DOMContentLoaded", function () {
   const cartRightSide = document.querySelector(".cart-right-side");
   if (!cartRightSide) return;
