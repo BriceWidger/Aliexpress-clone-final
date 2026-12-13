@@ -283,6 +283,7 @@ footer {
 }
 .category-title.you-may-also-like-title {
   width: 1616px; /* 1212px + 404px (.body-wrap-top-left + .body-wrap-top-right) */
+  max-width: 100%;
   box-sizing: border-box;
 }
 /* Override index.css to force navigation to stretch full width on product pages */
