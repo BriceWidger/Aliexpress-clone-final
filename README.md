@@ -24,3 +24,12 @@ A responsive multi-page e-commerce storefront built with HTML, CSS, and vanilla 
 ## Run Locally
 
 Open `index.html` in a browser, or serve the repository with a static HTTP server.
+
+## Project History
+
+Earlier milestones were saved in separate repositories while I was learning Git and GitHub. Two public archived milestones are:
+
+- [Version 105](https://github.com/BriceWidger/Aliexpress-clone-v105) - a ZIP snapshot from October 2024.
+- [Version 106](https://github.com/BriceWidger/Aliexpress-clone-v106) - an earlier source repository with its own commit history.
+
+This repository is the current version. Its subsequent changes are available in the [commit history](https://github.com/BriceWidger/Aliexpress-clone-final/commits/main/); the earlier repositories have separate histories.
