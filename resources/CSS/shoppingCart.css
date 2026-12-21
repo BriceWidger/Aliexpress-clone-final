@@ -457,11 +457,14 @@ a {
     box-shadow: -2px 0 16px 0 rgba(0, 0, 0, 0.12);
     border-radius: 16px 0 0 16px;
     transform: translateX(0);
-    transition: right 0.3s, box-shadow 0.3s, transform 0.3s;
+    transition: none;
     z-index: 1002;
   }
+  .cart-right-side.cart-summary-animated {
+    transition: transform 0.3s;
+  }
   .cart-right-side.cart-summary-hidden {
-    transform: translateX(100%);
+    transform: translateX(calc(100% + 24px));
     pointer-events: none;
   }
   .cart-right-side-tabbed {

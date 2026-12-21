@@ -145,14 +145,9 @@
       .map((name) => `#productCount${name}`)
       .join(", ");
 
-    document.querySelectorAll(selectors).forEach((element, index) => {
-      const countKey = `count${quantityNames[index]}`;
+    document.querySelectorAll(selectors).forEach((element) => {
+      const countKey = `count${element.id.slice("productCount".length)}`;
       if (localStorage.getItem(countKey) === null) return;
-
-      if (element.offsetParent === null) {
-        localStorage.removeItem(countKey);
-        return;
-      }
 
       element.textContent = localStorage.getItem(countKey);
       const observer = new MutationObserver(() => {
@@ -208,6 +203,7 @@
     const modalContent = document.getElementById("actionBoxModalContent");
     const closeButton = document.getElementById("actionBoxModalClose");
     const actionBox = document.querySelector(".action-box-container");
+    let actionBoxScrollListenersAttached = false;
 
     function checkWidthAndToggleTab() {
       if (window.innerWidth <= 1615) {
@@ -253,8 +249,11 @@
         }
       };
 
-      window.addEventListener("scroll", updateVisibility);
-      window.addEventListener("scroll", updatePosition);
+      if (!actionBoxScrollListenersAttached) {
+        window.addEventListener("scroll", updateVisibility);
+        window.addEventListener("scroll", updatePosition);
+        actionBoxScrollListenersAttached = true;
+      }
       updateVisibility();
       updatePosition();
     }

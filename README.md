@@ -25,6 +25,8 @@ A responsive multi-page e-commerce storefront built with HTML, CSS, and vanilla 
 
 Open `index.html` in a browser, or serve the repository with a static HTTP server.
 
+Run the JavaScript regression tests with `node --test` (Node.js required).
+
 ## Project History
 
 Earlier milestones were saved in separate repositories while I was learning Git and GitHub. Two public archived milestones are:

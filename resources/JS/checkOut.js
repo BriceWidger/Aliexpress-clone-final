@@ -115,30 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
     )
   );
 
-  const subtotalElement = document.getElementById("multiplied-subtotal");
-  const shippingElement = document.querySelector(".summary-shipping-price");
-  const totalElement = document.getElementById("multiplied-total");
-
-  function updateTotalPriceCheckOut() {
-    const subtotal = parseFloat(subtotalElement.textContent) || 0;
-    const shipping =
-      shippingElement.textContent.trim().toLowerCase() === "free"
-        ? 0
-        : parseFloat(shippingElement.textContent) || 0;
-
-    const total = subtotal + shipping;
-    totalElement.textContent = total.toFixed(2);
-  }
-
-  // Initial calculation
-  updateTotalPriceCheckOut();
-
-  // Observe changes in subtotal and shipping price to update total price
-  const subtotalObserver = new MutationObserver(updateTotalPriceCheckOut);
-  subtotalObserver.observe(subtotalElement, { childList: true });
-
-  const shippingObserver = new MutationObserver(updateTotalPriceCheckOut);
-  shippingObserver.observe(shippingElement, { childList: true });
 });
 
 // Override decrement functions to prevent count from going below 1 on checkout page

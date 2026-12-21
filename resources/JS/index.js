@@ -56,7 +56,7 @@ function isMobileScreen() {
 
 // Add mobile toggle functionality for search bar container
 const searchBarContainer = document.querySelector("#search-bar-container");
-if (searchBarContainer) {
+if (searchBarContainer && searchList) {
   // Handle mobile search bar functionality without blocking input focus
   searchBarContainer.addEventListener("click", function (event) {
     // Only apply toggle behavior on mobile devices or when testing mobile on desktop
@@ -124,7 +124,7 @@ if (searchBarContainer) {
 }
 
 // For desktop devices, keep the original search bar click behavior
-searchBar.addEventListener("click", () => {
+if (searchBar && searchList) searchBar.addEventListener("click", () => {
   // Only show search list on desktop (non-mobile) devices
   if (!isTouchDevice() && !isMobileScreen()) {
     positionSearchList();
@@ -133,7 +133,7 @@ searchBar.addEventListener("click", () => {
 });
 
 // Add mobile-specific input handling
-if (searchBar) {
+if (searchBar && searchList) {
   // Handle input focus on mobile devices
   searchBar.addEventListener("focus", function () {
     if (isTouchDevice() || isMobileScreen()) {
@@ -204,7 +204,7 @@ if (searchBar) {
 // Add click outside functionality for mobile devices
 document.addEventListener("click", function (event) {
   // Only apply this behavior on mobile devices or when testing mobile on desktop
-  if (isTouchDevice() || isMobileScreen()) {
+  if (searchList && (isTouchDevice() || isMobileScreen())) {
     // Check if the search list is currently visible
     if (searchList.style.display === "block") {
       // Check if the click was outside the search bar container and not on a search list link
@@ -223,7 +223,7 @@ document.addEventListener(
   "touchstart",
   function (event) {
     // Only apply this behavior on mobile devices or when testing mobile on desktop
-    if (isTouchDevice() || isMobileScreen()) {
+    if (searchList && (isTouchDevice() || isMobileScreen())) {
       // Check if the search list is currently visible
       if (searchList.style.display === "block") {
         // Check if the touch was outside the search bar container and not on a search list link
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Update position on window resize
 window.addEventListener("resize", () => {
-  if (searchList.style.display === "block") {
+  if (searchList && searchList.style.display === "block") {
     positionSearchList();
   }
 });
@@ -280,7 +280,7 @@ window.addEventListener("resize", () => {
 window.addEventListener(
   "scroll",
   () => {
-    if (searchList.style.display === "block") {
+    if (searchList && searchList.style.display === "block") {
       searchList.style.display = "none";
     }
   },
@@ -292,7 +292,7 @@ window.addEventListener(
   "touchmove",
   () => {
     if (
-      (isTouchDevice() || isMobileScreen()) &&
+      searchList && (isTouchDevice() || isMobileScreen()) &&
       searchList.style.display === "block"
     ) {
       searchList.style.display = "none";
@@ -304,7 +304,7 @@ window.addEventListener(
 // Hide search dropdown on mobile orientation change
 window.addEventListener("orientationchange", () => {
   if (
-    (isTouchDevice() || isMobileScreen()) &&
+    searchList && (isTouchDevice() || isMobileScreen()) &&
     searchList.style.display === "block"
   ) {
     searchList.style.display = "none";
@@ -312,7 +312,7 @@ window.addEventListener("orientationchange", () => {
 });
 const updateListState = (e) => {
   // Only apply mousemove hide behavior on desktop (non-mobile) devices
-  if (!isTouchDevice() && !isMobileScreen()) {
+  if (searchList && !isTouchDevice() && !isMobileScreen()) {
     const targetId = e.target.id;
     if (
       targetId !== "search-bar" &&
@@ -374,17 +374,17 @@ function reloadNewHTML(url) {
 }
 
 // Event listener for input event on search bar element
-document.getElementById("search-bar").addEventListener("input", function () {
-  const searchList = document.querySelector("#search-list");
+if (searchBar && searchList) searchBar.addEventListener("input", function () {
   positionSearchList(); // Position search list correctly
   searchList.style.display = "block"; // Ensure the search list is visible
   search_items(); // Call the search_items function to update the list
 });
 
 // Removes whitespace from search input & opens html in new tab
-document
-  .getElementById("search-submit-container")
-  .addEventListener("click", openLink);
+const searchSubmitContainer = document.getElementById("search-submit-container");
+if (searchSubmitContainer && searchBar) {
+  searchSubmitContainer.addEventListener("click", openLink);
+}
 
 function openLink() {
   var link = document.getElementById("search-bar").value.trim().toLowerCase();
@@ -641,10 +641,11 @@ function reloadNewHTML(url) {
 
 // Event listener for keyup event on search bar input
 var input = document.getElementById("search-bar");
-input.addEventListener("keyup", function (event) {
+if (input) input.addEventListener("keyup", function (event) {
   if (event.key === "Enter") {
     event.preventDefault();
-    document.getElementById("search-submit-container").click();
+    const searchSubmitContainer = document.getElementById("search-submit-container");
+    if (searchSubmitContainer) searchSubmitContainer.click();
   }
 });
 
@@ -658,20 +659,20 @@ const nextButton = document.getElementById("slide-arrow-next");
 const prevButtonB = document.getElementById("slide-arrow-prevB");
 const nextButtonB = document.getElementById("slide-arrow-nextB");
 
-prevButton.addEventListener("click", () => {
+if (prevButton && slide && slidesContainer) prevButton.addEventListener("click", () => {
   const slideWidth = slide.clientWidth + 10;
   slidesContainer.scrollLeft -= slideWidth;
 });
-nextButton.addEventListener("click", () => {
+if (nextButton && slide && slidesContainer) nextButton.addEventListener("click", () => {
   const slideWidth = slide.clientWidth + 10;
   slidesContainer.scrollLeft += slideWidth;
 });
 
-prevButtonB.addEventListener("click", () => {
+if (prevButtonB && slide && slidesContainerB) prevButtonB.addEventListener("click", () => {
   const slideWidth = slide.clientWidth + 10;
   slidesContainerB.scrollLeft -= slideWidth;
 });
-nextButtonB.addEventListener("click", () => {
+if (nextButtonB && slide && slidesContainerB) nextButtonB.addEventListener("click", () => {
   const slideWidth = slide.clientWidth + 10;
   slidesContainerB.scrollLeft += slideWidth;
 });

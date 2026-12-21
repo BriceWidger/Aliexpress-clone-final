@@ -1,3 +1,4 @@
+if (document.querySelector(".select-all-check-mark-icon-SC")) {
 /**
  * THIS FILE MANAGES THE FUNCTIONALITIES RELATED TO THE ALL CHECKMARK ICONS
  *
@@ -1176,3 +1177,4 @@ document
   .addEventListener("click", () => {
     toggleAllPrices_selectAll(false);
   });
+}

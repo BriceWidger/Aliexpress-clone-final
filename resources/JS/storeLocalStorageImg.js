@@ -51,12 +51,12 @@ function updateImagePillow() {
   ) {
     localStorage.setItem(
       "imgDataOne",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/pillow.jpg"
+      "/resources/images/pillow.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataOne",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/pillow.jpg"
+      "/resources/images/pillow.jpg"
     );
   }
 }
@@ -72,7 +72,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataOne_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/pillow.jpg"
+      "/resources/images/pillow.jpg"
     );
   }
 });
@@ -91,12 +91,12 @@ function updateImageRCCar() {
   ) {
     localStorage.setItem(
       "imgDataTwo",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/rc-toy.jpg"
+      "/resources/images/rc-toy.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataTwo",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/rc-toy.jpg"
+      "/resources/images/rc-toy.jpg"
     );
   }
 }
@@ -112,7 +112,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataTwo_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/rc-toy.jpg"
+      "/resources/images/rc-toy.jpg"
     );
   }
 });
@@ -131,12 +131,12 @@ function updateImageCamera() {
   ) {
     localStorage.setItem(
       "imgDataThree",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/olympus-camera.jpg"
+      "/resources/images/olympus-camera.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataThree",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/olympus-camera.jpg"
+      "/resources/images/olympus-camera.jpg"
     );
   }
 }
@@ -152,7 +152,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataThree_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/olympus-camera.jpg"
+      "/resources/images/olympus-camera.jpg"
     );
   }
 });
@@ -171,12 +171,12 @@ function updateImagePotatoHead() {
   ) {
     localStorage.setItem(
       "imgDataFour",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/potatohead.jpg"
+      "/resources/images/potatohead.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataFour",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/potatohead.jpg"
+      "/resources/images/potatohead.jpg"
     );
   }
 }
@@ -192,7 +192,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataFour_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/potatohead.jpg"
+      "/resources/images/potatohead.jpg"
     );
   }
 });
@@ -211,12 +211,12 @@ function updateImageMakeupOne() {
   ) {
     localStorage.setItem(
       "imgDataFive",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img.jpg"
+      "/resources/images/makeup-img.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataFive",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img.jpg"
+      "/resources/images/makeup-img.jpg"
     );
   }
 }
@@ -232,7 +232,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataFive_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img.jpg"
+      "/resources/images/makeup-img.jpg"
     );
   }
 });
@@ -251,12 +251,12 @@ function updateImageBeatsByDre() {
   ) {
     localStorage.setItem(
       "imgDataSix",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/beatsbydre.jpg"
+      "/resources/images/beatsbydre.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataSix",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/beatsbydre.jpg"
+      "/resources/images/beatsbydre.jpg"
     );
   }
 }
@@ -272,7 +272,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataSix_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/beatsbydre.jpg"
+      "/resources/images/beatsbydre.jpg"
     );
   }
 });
@@ -291,12 +291,12 @@ function updateImageJBLspeaker() {
   ) {
     localStorage.setItem(
       "imgDataSeven",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/JBLspeaker.jpg"
+      "/resources/images/JBLspeaker.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataSeven",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/JBLspeaker.jpg"
+      "/resources/images/JBLspeaker.jpg"
     );
   }
 }
@@ -312,7 +312,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataSeven_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/JBLspeaker.jpg"
+      "/resources/images/JBLspeaker.jpg"
     );
   }
 });
@@ -331,12 +331,12 @@ function updateImageSimonRabbit() {
   ) {
     localStorage.setItem(
       "imgDataEight",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/simon-toy.png"
+      "/resources/images/simon-toy.png"
     );
   } else {
     localStorage.setItem(
       "imgDataEight",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/simon-toy.png"
+      "/resources/images/simon-toy.png"
     );
   }
 }
@@ -352,7 +352,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataEight_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/simon-toy.png"
+      "/resources/images/simon-toy.png"
     );
   }
 });
@@ -371,12 +371,12 @@ function updateImageTruthHoodie() {
   ) {
     localStorage.setItem(
       "imgDataNine",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/truthhoodie.jpg"
+      "/resources/images/truthhoodie.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataNine",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/truthhoodie.jpg"
+      "/resources/images/truthhoodie.jpg"
     );
   }
 }
@@ -392,7 +392,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataNine_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/truthhoodie.jpg"
+      "/resources/images/truthhoodie.jpg"
     );
   }
 });
@@ -411,12 +411,12 @@ function updateImageMakeupTwo() {
   ) {
     localStorage.setItem(
       "imgDataTen_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img-two.jpg"
+      "/resources/images/makeup-img-two.jpg"
     );
   } else {
     localStorage.setItem(
       "imgDataTen",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img-two.jpg"
+      "/resources/images/makeup-img-two.jpg"
     );
   }
 }
@@ -432,7 +432,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataTen_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/makeup-img-two.jpg"
+      "/resources/images/makeup-img-two.jpg"
     );
   }
 });
@@ -462,7 +462,7 @@ addBuyNowClickHandler(function () {
   ) {
     localStorage.setItem(
       "imgDataEleven_TEMP",
-      "https://raw.githubusercontent.com/BriceWidger/Aliexpress-clone-v106/refs/heads/main/resources/images/automotiveDegreaser.jpg"
+      "/resources/images/automotiveDegreaser.jpg"
     );
   }
 });
@@ -514,6 +514,14 @@ function buyNow_showOnly() {
     }
   });
 
+  addBuyNowClickHandler(function () {
+    Object.keys(sessionStorage).forEach((key) => {
+      if (key.endsWith("_TEMP")) {
+        sessionStorage.removeItem(key);
+      }
+    });
+  });
+
   Object.keys(products).forEach((product) => {
     if (window.location.href.includes(product)) {
       addBuyNowClickHandler(function () {
@@ -553,158 +561,38 @@ It retrieves the count values from local storage, extracts the product prices fr
 
 This allows the new product prices to be retrieved and displayed later, such as in a checkout page. */
 
-// Pillow (countOne)
-addBuyNowClickHandler(function () {
-  var countOne = localStorage.getItem("countOne");
-  var priceDiv = document.querySelector(".product-price-inline_pillow");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countOne * price;
-  localStorage.setItem("pillow_price_buyNow", newProductPrice.toFixed(2));
-});
+const buyNowProducts = [
+  ["pillow", "One"],
+  ["car", "Two"],
+  ["camera", "Three"],
+  ["potatoHead", "Four"],
+  ["makeupOne", "Five"],
+  ["beats", "Six"],
+  ["jbl", "Seven"],
+  ["simon", "Eight"],
+  ["truth", "Nine"],
+  ["makeupTwo", "Ten"],
+  ["degreaser", "Eleven"],
+];
 
-// Car (countTwo)
 addBuyNowClickHandler(function () {
-  var countTwo = localStorage.getItem("countTwo");
-  var priceDiv = document.querySelector(".product-price-inline_car");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countTwo * price;
-  localStorage.setItem("car_price_buyNow", newProductPrice.toFixed(2));
-});
+  buyNowProducts.forEach(([product, number]) => {
+    const priceDiv = document.querySelector(`.product-price-inline_${product}`);
+    if (!priceDiv) return;
 
-// Camera (countThree)
-addBuyNowClickHandler(function () {
-  var countThree = localStorage.getItem("countThree");
-  var priceDiv = document.querySelector(".product-price-inline_camera");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countThree * price;
-  localStorage.setItem("camera_price_buyNow", newProductPrice.toFixed(2));
-});
+    const priceText = Array.from(priceDiv.querySelectorAll("span"))
+      .map((digit) => digit.textContent)
+      .join("");
+    const price = parseFloat(priceText.replace("$", ""));
+    const countElement = document.getElementById(`productCount${number}`);
+    const count = countElement ? Number(countElement.textContent) : NaN;
+    if (!Number.isFinite(price) || !Number.isInteger(count) || count < 1) {
+      console.error(`Invalid Buy Now price or quantity for ${product}`);
+      return;
+    }
 
-// Potato Head (countFour)
-addBuyNowClickHandler(function () {
-  var countFour = localStorage.getItem("countFour");
-  var priceDiv = document.querySelector(".product-price-inline_potatoHead");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
+    localStorage.setItem(`${product}_price_buyNow`, (count * price).toFixed(2));
   });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countFour * price;
-  localStorage.setItem("potatoHead_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Makeup One (countFive)
-addBuyNowClickHandler(function () {
-  var countFive = localStorage.getItem("countFive");
-  var priceDiv = document.querySelector(".product-price-inline_makeupOne");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countFive * price;
-  localStorage.setItem("makeupOne_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Beats by Dre (countSix)
-addBuyNowClickHandler(function () {
-  var countSix = localStorage.getItem("countSix");
-  var priceDiv = document.querySelector(".product-price-inline_beats");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countSix * price;
-  localStorage.setItem("beats_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// JBL Speaker (countSeven)
-addBuyNowClickHandler(function () {
-  var countSeven = localStorage.getItem("countSeven");
-  var priceDiv = document.querySelector(".product-price-inline_jbl");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countSeven * price;
-  localStorage.setItem("jbl_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Simon Rabbit (countEight)
-addBuyNowClickHandler(function () {
-  var countEight = localStorage.getItem("countEight");
-  var priceDiv = document.querySelector(".product-price-inline_simon");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countEight * price;
-  localStorage.setItem("simon_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Truth Hoodie (countNine)
-addBuyNowClickHandler(function () {
-  var countNine = localStorage.getItem("countNine");
-  var priceDiv = document.querySelector(".product-price-inline_truth");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countNine * price;
-  localStorage.setItem("truth_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Makeup Two (countTen)
-addBuyNowClickHandler(function () {
-  var countTen = localStorage.getItem("countTen");
-  var priceDiv = document.querySelector(".product-price-inline_makeupTwo");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countTen * price;
-  localStorage.setItem("makeupTwo_price_buyNow", newProductPrice.toFixed(2));
-});
-
-// Automotive Degreaser (countEleven)
-addBuyNowClickHandler(function () {
-  var countEleven = localStorage.getItem("countEleven");
-  var priceDiv = document.querySelector(".product-price-inline_degreaser");
-  var price = "";
-  var priceDigits = priceDiv.querySelectorAll("span");
-  priceDigits.forEach(function (digit) {
-    price += digit.textContent;
-  });
-  price = parseFloat(price.replace("$", ""));
-  var newProductPrice = countEleven * price;
-  localStorage.setItem("degreaser_price_buyNow", newProductPrice.toFixed(2));
 });
 
 /**

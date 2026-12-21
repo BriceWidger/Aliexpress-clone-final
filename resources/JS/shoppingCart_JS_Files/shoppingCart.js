@@ -124,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const isCheckoutPage = window.location.pathname.includes("checkOut.html");
   tabBtn.innerHTML = isCheckoutPage ? "Payment" : "Checkout";
   tabBtn.setAttribute("aria-label", "Show cart summary");
+  tabBtn.setAttribute("aria-expanded", "false");
   tabBtn.style.display = "none";
   document.body.appendChild(tabBtn);
 
@@ -161,8 +162,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function showSummary() {
     summaryOpen = true;
+    cartRightSide.classList.add("cart-summary-animated");
     cartRightSide.classList.remove("cart-summary-hidden");
     tabBtn.classList.add("active");
+    tabBtn.setAttribute("aria-expanded", "true");
     if (window.innerWidth <= 900) {
       if (closeBtn) closeBtn.style.display = "flex";
       showOverlay();
@@ -175,6 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
     summaryOpen = false;
     cartRightSide.classList.add("cart-summary-hidden");
     tabBtn.classList.remove("active");
+    tabBtn.setAttribute("aria-expanded", "false");
     if (window.innerWidth <= 900) {
       if (closeBtn) closeBtn.style.display = "none";
       hideOverlay();
@@ -197,11 +201,13 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     } else {
       cartRightSide.classList.remove("cart-right-side-tabbed");
+      cartRightSide.classList.remove("cart-summary-animated");
       cartRightSide.classList.remove("cart-summary-hidden");
       if (closeBtn) closeBtn.style.display = "none";
       hideOverlay();
       tabBtn.style.display = "none";
       summaryOpen = false;
+      tabBtn.setAttribute("aria-expanded", "false");
     }
   }
 
@@ -565,6 +571,7 @@ Object.keys(updateProductPrices_SC).forEach((product) => {
  *
  */
 
+if (document.getElementById("custom-prompt-co")) {
 document
   .querySelector(".cart-header-delete-items-text")
   .addEventListener("click", function () {
@@ -697,20 +704,24 @@ document
       }
     });
   });
+}
 
-// Function to ensure total price is always the sum of subtotal and shipping price
+// Keep the total in sync with subtotal, tax and shipping.
 function updateTotalPrice() {
   const subtotalElement = document.getElementById("multiplied-subtotal");
   const shippingElement = document.querySelector(".summary-shipping-price");
+  const taxElement = document.getElementById("calculated-tax");
   const totalElement = document.getElementById("multiplied-total");
+  if (!subtotalElement || !shippingElement || !totalElement) return;
 
   const subtotal = parseFloat(subtotalElement.textContent) || 0;
+  const tax = taxElement ? parseFloat(taxElement.textContent) || 0 : 0;
   const shipping =
     shippingElement.textContent.trim().toLowerCase() === "free"
       ? 0
       : parseFloat(shippingElement.textContent) || 0;
 
-  const total = subtotal + shipping;
+  const total = subtotal + shipping + tax;
   totalElement.textContent = total.toFixed(2);
 }
 
@@ -719,14 +730,22 @@ document.addEventListener("DOMContentLoaded", updateTotalPrice);
 
 // Observe changes in subtotal and shipping price to update total price
 const subtotalObserver = new MutationObserver(updateTotalPrice);
-subtotalObserver.observe(document.getElementById("multiplied-subtotal"), {
-  childList: true,
-});
+const subtotalElement = document.getElementById("multiplied-subtotal");
+if (subtotalElement) {
+  subtotalObserver.observe(subtotalElement, { childList: true });
+}
 
 const shippingObserver = new MutationObserver(updateTotalPrice);
-shippingObserver.observe(document.querySelector(".summary-shipping-price"), {
-  childList: true,
-});
+const shippingElement = document.querySelector(".summary-shipping-price");
+if (shippingElement) {
+  shippingObserver.observe(shippingElement, { childList: true });
+}
+
+const taxElement = document.getElementById("calculated-tax");
+if (taxElement) {
+  const taxObserver = new MutationObserver(updateTotalPrice);
+  taxObserver.observe(taxElement, { childList: true });
+}
 
 // Mobile Dropdown Fix for Shopping Cart Pages
 document.addEventListener("DOMContentLoaded", function () {

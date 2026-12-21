@@ -1,3 +1,4 @@
+if (document.querySelector("#custom-prompt-co-individualCount-one")) {
 /**
  * THIS FILE HANDLES ALL ASPECTS FOR custom-prompt-co-individualCount PROMPT
  * 
@@ -1261,3 +1262,4 @@ Before implementing this function, the custom prompts would occur, but the indiv
 
 // // Call the function
 // setCheckmarksZIndexToAuto();
+}
