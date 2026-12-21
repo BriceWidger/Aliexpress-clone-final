@@ -460,9 +460,20 @@ a {
     transition: none;
     z-index: 1002;
   }
+  .cart-right-side .cp-payment-options {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+  }
+  .cart-right-side .cp-checkout-button,
+  .cart-right-side .paypal-button-label-container {
+    box-sizing: border-box;
+    width: 100%;
+  }
   .cart-right-side.cart-summary-animated {
     transition: transform 0.3s;
   }
+
   .cart-right-side.cart-summary-hidden {
     transform: translateX(calc(100% + 24px));
     pointer-events: none;
@@ -492,6 +503,59 @@ a {
   }
   .cart-summary-tab-btn.active {
     background: #c92a3a;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-title-delete-wrap {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .product-title-delete-wrap :is(
+    #cp-product-title-one, #cp-product-title-two, #cp-product-title-three,
+    #cp-product-title-four, #cp-product-title-five, #cp-product-title-six,
+    #cp-product-title-seven, #cp-product-title-eight, #cp-product-title-nine,
+    #cp-product-title-ten, #cp-product-title-eleven
+  ) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    min-width: 0;
+    height: auto;
+    max-height: 2.8em;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  [class^="cart-product-details-wrap-"] [class^="cart-product-info-wrap-"] {
+    height: auto;
+    min-height: 120px;
+  }
+
+  .footer-main-sc .footer-all-cnt-wrap {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 20px 24px;
+  }
+
+  .footer-main-sc .footer-top-wrap-sc,
+  .footer-main-sc .footer-bottom-wrap-sc {
+    height: auto;
+    padding: 0;
+  }
+
+  .footer-main-sc .footer-help-cnt,
+  .footer-main-sc .footer-language-cnt,
+  .footer-main-sc .footer-browse-cnt,
+  .footer-main-sc .footer-alibaba-group-cnt {
+    float: none;
+    width: 100%;
+  }
+
+  .footer-main-sc dd {
+    color: #666;
+    line-height: 1.5;
   }
 }
 

@@ -270,6 +270,15 @@
     }
 
     if (tab) {
+      tab.setAttribute("role", "button");
+      tab.setAttribute("aria-label", "Show purchase options");
+      tab.tabIndex = 0;
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          tab.click();
+        }
+      });
       tab.addEventListener("click", () => {
         if (!modal || !actionBox) return;
         modalContent.innerHTML = "";
