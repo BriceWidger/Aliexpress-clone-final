@@ -307,36 +307,46 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // localStorage; 1 cart item per product ensured
-function clickCounter(product) {
-  if (typeof Storage !== "undefined") {
-    let count = Number(localStorage.getItem(`cartCount_${product}`) || 0);
-    if (!count) {
-      count = 1;
-      localStorage.setItem(`cartCount_${product}`, count);
-    }
-    const productKeys = [
-      "pillow",
-      "rccar",
-      "camera",
-      "potatohead",
-      "makeupone",
-      "beatsbydre",
-      "jblspeaker",
-      "simonrabbit",
-      "truthhoodie",
-      "makeuptwo",
-      "degreaser",
-    ];
-    const totalCount = productKeys.reduce((acc, key) => {
-      const itemCount = Number(localStorage.getItem(`cartCount_${key}`) || 0);
-      return acc + itemCount;
-    }, 0);
-    document.getElementById("cart-number").innerHTML = totalCount;
-    document.getElementById("shopping-cart-number").innerHTML = totalCount;
-    // document.getElementById("cart-number-checkout").innerHTML = totalCount;
-  }
+function updateShoppingCartNumbers() {
+  if (typeof Storage === "undefined") return;
+
+  const productKeys = [
+    "pillow",
+    "rccar",
+    "camera",
+    "potatohead",
+    "makeupone",
+    "beatsbydre",
+    "jblspeaker",
+    "simonrabbit",
+    "truthhoodie",
+    "makeuptwo",
+    "degreaser",
+  ];
+  const totalCount = productKeys.reduce((acc, key) => {
+    const itemCount = Number(localStorage.getItem(`cartCount_${key}`) || 0);
+    return acc + itemCount;
+  }, 0);
+  const cartNumber = document.getElementById("cart-number");
+  const shoppingCartNumber = document.getElementById("shopping-cart-number");
+
+  if (cartNumber) cartNumber.innerHTML = totalCount;
+  if (shoppingCartNumber) shoppingCartNumber.innerHTML = totalCount;
 }
-window.addEventListener("load", clickCounter);
+
+function clickCounter(product) {
+  if (typeof Storage === "undefined" || typeof product !== "string") return;
+
+  let count = Number(localStorage.getItem(`cartCount_${product}`) || 0);
+  if (!count) {
+    count = 1;
+    localStorage.setItem(`cartCount_${product}`, count);
+  }
+
+  updateShoppingCartNumbers();
+}
+
+window.addEventListener("load", updateShoppingCartNumbers);
 
 // Handle image loading and redirect to empty cart page if all images fail to load
 const images = document.querySelectorAll(

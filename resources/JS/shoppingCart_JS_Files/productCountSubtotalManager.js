@@ -586,6 +586,9 @@ productIds.forEach((productId) => {
  * initially and then continuously as fast as possible.
  */
 function updateMultipliedSubtotal_SC() {
+  const subtotalElement = document.getElementById("multiplied-subtotal");
+  if (!subtotalElement) return;
+
   function calculateSubtotalSum() {
     const subtotalKeys = Object.keys(localStorage).filter((key) =>
       key.endsWith("_subtotal")
@@ -594,8 +597,7 @@ function updateMultipliedSubtotal_SC() {
       (sum, key) => sum + parseFloat(localStorage.getItem(key)),
       0
     );
-    document.getElementById("multiplied-subtotal").innerText =
-      subtotalSum.toFixed(2);
+    subtotalElement.innerText = subtotalSum.toFixed(2);
   }
 
   calculateSubtotalSum();
@@ -609,14 +611,14 @@ updateMultipliedSubtotal_SC();
  * The update is done initially and then continuously as fast as possible.
  */
 function updateCalculatedTax() {
+  const subtotalElement = document.getElementById("multiplied-subtotal");
+  const taxElement = document.getElementById("calculated-tax");
+  if (!subtotalElement || !taxElement) return;
+
   function calculateTax() {
-    const subtotalElement = document.getElementById("multiplied-subtotal");
-    const taxElement = document.getElementById("calculated-tax");
-    if (subtotalElement && taxElement) {
-      const subtotal = parseFloat(subtotalElement.innerText) || 0;
-      const tax = (subtotal * 0.08875).toFixed(2);
-      taxElement.innerText = tax;
-    }
+    const subtotal = parseFloat(subtotalElement.innerText) || 0;
+    const tax = (subtotal * 0.08875).toFixed(2);
+    taxElement.innerText = tax;
   }
 
   calculateTax();

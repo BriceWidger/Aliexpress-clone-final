@@ -23,6 +23,20 @@
  * @function updateImageDegreaser
  */
 
+function addBuyNowClickHandler(handler) {
+  const buyNowWrap = document.getElementById("buy-now-wrap");
+  if (buyNowWrap) {
+    buyNowWrap.addEventListener("click", handler);
+  }
+}
+
+function storeBuyNowPrice(key) {
+  const priceElement = document.getElementById(key);
+  if (priceElement) {
+    localStorage.setItem(key, priceElement.innerHTML);
+  }
+}
+
 // Pillow
 var preventUpdateImagePillow = false;
 
@@ -47,7 +61,7 @@ function updateImagePillow() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImagePillow = true;
 
   if (
@@ -87,7 +101,7 @@ function updateImageRCCar() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageRCCar = true;
 
   if (
@@ -127,7 +141,7 @@ function updateImageCamera() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageCamera = true;
 
   if (
@@ -167,7 +181,7 @@ function updateImagePotatoHead() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImagePotatoHead = true;
 
   if (
@@ -207,7 +221,7 @@ function updateImageMakeupOne() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageMakeupOne = true;
 
   if (
@@ -247,7 +261,7 @@ function updateImageBeatsByDre() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageBeatsByDre = true;
 
   if (
@@ -287,7 +301,7 @@ function updateImageJBLspeaker() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageJBLspeaker = true;
 
   if (
@@ -327,7 +341,7 @@ function updateImageSimonRabbit() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageSimonRabbit = true;
 
   if (
@@ -367,7 +381,7 @@ function updateImageTruthHoodie() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageTruthHoodie = true;
 
   if (
@@ -407,7 +421,7 @@ function updateImageMakeupTwo() {
   }
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageMakeupTwo = true;
 
   if (
@@ -428,15 +442,16 @@ var preventUpdateImageDegreaser = false;
 
 // Function to handle "Add to cart" for automotiveDegreaser_fiftyOff
 function updateImageDegreaser() {
-  const degreaserImgSrc = document.getElementById(
-    "localStorageImg-Degreaser"
-  ).src;
+  const degreaserImage = document.getElementById("localStorageImg-Degreaser");
+  if (!degreaserImage) return;
+
+  const degreaserImgSrc = degreaserImage.src;
 
   // Update localStorage with the correct key
   localStorage.setItem("imgDataEleven", degreaserImgSrc); // Use imgDataEleven instead of imgDataEleven_TEMP
 }
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   preventUpdateImageDegreaser = true;
 
   if (
@@ -475,6 +490,8 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
  */
 
 function buyNow_showOnly() {
+  if (!document.getElementById("buy-now-wrap")) return;
+
   const products = {
     automotiveDegreaser: "degreaser",
     beatsbydre: "beats",
@@ -499,20 +516,18 @@ function buyNow_showOnly() {
 
   Object.keys(products).forEach((product) => {
     if (window.location.href.includes(product)) {
-      document
-        .getElementById("buy-now-wrap")
-        .addEventListener("click", function () {
-          const key = `buyNow_showOnly_${products[product]}_TEMP`;
-          localStorage.setItem(key, true);
-          Object.keys(localStorage).forEach((localStorageKey) => {
-            if (
-              localStorageKey.startsWith("buyNow_showOnly_") &&
-              localStorageKey !== key
-            ) {
-              localStorage.removeItem(localStorageKey);
-            }
-          });
+      addBuyNowClickHandler(function () {
+        const key = `buyNow_showOnly_${products[product]}_TEMP`;
+        localStorage.setItem(key, true);
+        Object.keys(localStorage).forEach((localStorageKey) => {
+          if (
+            localStorageKey.startsWith("buyNow_showOnly_") &&
+            localStorageKey !== key
+          ) {
+            localStorage.removeItem(localStorageKey);
+          }
         });
+      });
     }
   });
 }
@@ -539,7 +554,7 @@ It retrieves the count values from local storage, extracts the product prices fr
 This allows the new product prices to be retrieved and displayed later, such as in a checkout page. */
 
 // Pillow (countOne)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countOne = localStorage.getItem("countOne");
   var priceDiv = document.querySelector(".product-price-inline_pillow");
   var price = "";
@@ -553,7 +568,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Car (countTwo)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countTwo = localStorage.getItem("countTwo");
   var priceDiv = document.querySelector(".product-price-inline_car");
   var price = "";
@@ -567,7 +582,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Camera (countThree)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countThree = localStorage.getItem("countThree");
   var priceDiv = document.querySelector(".product-price-inline_camera");
   var price = "";
@@ -581,7 +596,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Potato Head (countFour)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countFour = localStorage.getItem("countFour");
   var priceDiv = document.querySelector(".product-price-inline_potatoHead");
   var price = "";
@@ -595,7 +610,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Makeup One (countFive)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countFive = localStorage.getItem("countFive");
   var priceDiv = document.querySelector(".product-price-inline_makeupOne");
   var price = "";
@@ -609,7 +624,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Beats by Dre (countSix)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countSix = localStorage.getItem("countSix");
   var priceDiv = document.querySelector(".product-price-inline_beats");
   var price = "";
@@ -623,7 +638,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // JBL Speaker (countSeven)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countSeven = localStorage.getItem("countSeven");
   var priceDiv = document.querySelector(".product-price-inline_jbl");
   var price = "";
@@ -637,7 +652,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Simon Rabbit (countEight)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countEight = localStorage.getItem("countEight");
   var priceDiv = document.querySelector(".product-price-inline_simon");
   var price = "";
@@ -651,7 +666,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Truth Hoodie (countNine)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countNine = localStorage.getItem("countNine");
   var priceDiv = document.querySelector(".product-price-inline_truth");
   var price = "";
@@ -665,7 +680,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Makeup Two (countTen)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countTen = localStorage.getItem("countTen");
   var priceDiv = document.querySelector(".product-price-inline_makeupTwo");
   var price = "";
@@ -679,7 +694,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
 });
 
 // Automotive Degreaser (countEleven)
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   var countEleven = localStorage.getItem("countEleven");
   var priceDiv = document.querySelector(".product-price-inline_degreaser");
   var price = "";
@@ -711,7 +726,7 @@ This updates the subtotal on the buy-now checkout page to reflect the selected q
 The code checks the current URL to determine which product is being purchased and updates the corresponding price in local storage. 
 */
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   if (window.location.href.includes("degreaser")) {
     localStorage.removeItem("beats_price_buyNow");
     localStorage.removeItem("jbl_price_buyNow");
@@ -723,10 +738,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "degreaser_price_buyNow",
-      document.getElementById("degreaser_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("degreaser_price_buyNow");
   } else if (window.location.href.includes("beatsbydre")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("jbl_price_buyNow");
@@ -738,10 +750,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "beats_price_buyNow",
-      document.getElementById("beats_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("beats_price_buyNow");
   } else if (window.location.href.includes("jblPartybox")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -753,10 +762,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "jbl_price_buyNow",
-      document.getElementById("jbl_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("jbl_price_buyNow");
   } else if (window.location.href.includes("makeupOne")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -768,10 +774,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "makeupOne_price_buyNow",
-      document.getElementById("makeupOne_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("makeupOne_price_buyNow");
   } else if (window.location.href.includes("makeupTwo")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -783,10 +786,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "makeupTwo_price_buyNow",
-      document.getElementById("makeupTwo_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("makeupTwo_price_buyNow");
   } else if (window.location.href.includes("potatoHead")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -798,10 +798,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "potatoHead_price_buyNow",
-      document.getElementById("potatoHead_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("potatoHead_price_buyNow");
   } else if (window.location.href.includes("camera")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -813,10 +810,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "camera_price_buyNow",
-      document.getElementById("camera_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("camera_price_buyNow");
   } else if (window.location.href.includes("pillow")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -828,10 +822,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "pillow_price_buyNow",
-      document.getElementById("pillow_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("pillow_price_buyNow");
   } else if (window.location.href.includes("car")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -843,10 +834,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("pillow_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "car_price_buyNow",
-      document.getElementById("car_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("car_price_buyNow");
   } else if (window.location.href.includes("simon")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -858,10 +846,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("pillow_price_buyNow");
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("truth_price_buyNow");
-    localStorage.setItem(
-      "simon_price_buyNow",
-      document.getElementById("simon_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("simon_price_buyNow");
   } else if (window.location.href.includes("truth")) {
     localStorage.removeItem("degreaser_price_buyNow");
     localStorage.removeItem("beats_price_buyNow");
@@ -873,10 +858,7 @@ document.getElementById("buy-now-wrap").addEventListener("click", function () {
     localStorage.removeItem("pillow_price_buyNow");
     localStorage.removeItem("car_price_buyNow");
     localStorage.removeItem("simon_price_buyNow");
-    localStorage.setItem(
-      "truth_price_buyNow",
-      document.getElementById("truth_price_buyNow").innerHTML
-    );
+    storeBuyNowPrice("truth_price_buyNow");
   }
   // I have to put this here or else when any _price_buyNow is added to localstorage [truth and simon]_price_buyNow remains. This ensure when any _price_buyNow is added to localstorage truth_pirce_buyNow is removed.
   if (
@@ -944,7 +926,7 @@ const pillowPrices = {
   pillow_price_buyNow_superDeals_TEMP: "9.40",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = pillowPaths[path];
   if (key) {
@@ -981,7 +963,7 @@ const carPrices = {
   car_price_buyNow_superDeals_TEMP: "14.79",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = carPaths[path];
   if (key) {
@@ -1018,7 +1000,7 @@ const cameraPrices = {
   camera_price_buyNow_superDeals_TEMP: "113.40",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = cameraPaths[path];
   if (key) {
@@ -1055,7 +1037,7 @@ const potatoHeadPrices = {
   potatoHead_price_buyNow_superDeals_TEMP: "5.39",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = potatoHeadPaths[path];
   if (key) {
@@ -1092,7 +1074,7 @@ const makeupOnePrices = {
   makeupOne_price_buyNow_superDeals_TEMP: "9.31",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = makeupOnePaths[path];
   if (key) {
@@ -1128,7 +1110,7 @@ const beatsByDrePrices = {
   beats_price_buyNow_superDeals_TEMP: "61.48",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = beatsByDrePaths[path];
   if (key) {
@@ -1165,7 +1147,7 @@ const jblPrices = {
   jbl_price_buyNow_superDeals_TEMP: "179.98",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = jblPaths[path];
   if (key) {
@@ -1202,7 +1184,7 @@ const simonRabbitPrices = {
   simon_price_buyNow_superDeals_TEMP: "8.50",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = simonRabbitPaths[path];
   if (key) {
@@ -1239,7 +1221,7 @@ const truthHoodiePrices = {
   truth_price_buyNow_superDeals_TEMP: "17.98",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = truthHoodiePaths[path];
   if (key) {
@@ -1276,7 +1258,7 @@ const makeupTwoPrices = {
   makeupTwo_price_buyNow_superDeals_TEMP: "7.69",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = makeupTwoPaths[path];
   if (key) {
@@ -1314,7 +1296,7 @@ const automotiveDegreaserPrices = {
   degreaser_price_buyNow_superDeals_TEMP: "4.40",
 };
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const path = window.location.pathname;
   const key = automotiveDegreaserPaths[path];
   if (key) {
@@ -1360,7 +1342,7 @@ When a user clicks the "Buy now" button on a product page, this code adds the pr
 Example: If the product quantity is 2, clicking "Buy now" will store the value 2 in local storage under the key "count[number]_TEMP". 
 */
 
-document.getElementById("buy-now-wrap").addEventListener("click", function () {
+addBuyNowClickHandler(function () {
   const productCountElements = document.querySelectorAll(
     '[id^="productCount"]'
   );

@@ -109,6 +109,8 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function initializeMobileDropdownFix() {
+  if (window.location.pathname !== "/noMatch.html") return;
+
   const accDropdown = document.querySelector(".acc-dropdown");
   const accDropbtn = document.querySelector(".acc-dropbtn");
   const accDropdownContent = document.querySelector(".acc-dropdown-content");

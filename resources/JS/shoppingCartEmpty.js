@@ -16,7 +16,9 @@
  */
 
 function emptyCart_redirect() {
-  var cartNumber = document.getElementById("cart-number");
+  const cartNumber = document.getElementById("cart-number");
+  if (!cartNumber) return;
+
   var triggerElements = [
     document.querySelector(".cart-icon-text-checkout"),
     document.querySelector(".cart-check-out-white"),
@@ -24,7 +26,7 @@ function emptyCart_redirect() {
     document.querySelector(".cart-text"),
   ];
 
-  triggerElements.forEach(function (element) {
+  triggerElements.filter(Boolean).forEach(function (element) {
     element.addEventListener("click", function (event) {
       if (
         cartNumber.textContent === "0" ||
@@ -180,6 +182,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Setup proper slider functionality for shopping cart empty page
 function setupShoppingCartEmptySlider() {
+  if (window.location.pathname !== "/shoppingCartEmpty.html") return;
+
   const slidesContainer = document.getElementById("slides-container");
   const slide = document.querySelector(".slide");
   const prevButton = document.getElementById("slide-arrow-prev");
@@ -200,7 +204,8 @@ function setupShoppingCartEmptySlider() {
       
       // Keep the z-index functionality for visual feedback
       newPrevButton.style.zIndex = "1";
-      document.getElementById("decoy-one").style.zIndex = "2";
+      const decoyOne = document.getElementById("decoy-one");
+      if (decoyOne) decoyOne.style.zIndex = "2";
       newNextButton.style.zIndex = "2";
     });
 
@@ -210,7 +215,8 @@ function setupShoppingCartEmptySlider() {
       
       // Keep the z-index functionality for visual feedback
       newNextButton.style.zIndex = "1";
-      document.getElementById("decoy-two").style.zIndex = "2";
+      const decoyTwo = document.getElementById("decoy-two");
+      if (decoyTwo) decoyTwo.style.zIndex = "2";
       newPrevButton.style.zIndex = "2";
     });
   }
@@ -225,6 +231,8 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function initializeMobileDropdownFix_ShoppingCartEmpty() {
+  if (window.location.pathname !== "/shoppingCartEmpty.html") return;
+
   const accDropdown = document.querySelector(".acc-dropdown");
   const accDropbtn = document.querySelector(".acc-dropbtn");
   const accDropdownContent = document.querySelector(".acc-dropdown-content");

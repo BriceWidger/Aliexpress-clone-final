@@ -57,10 +57,15 @@ function showAdded(element) {
   element.style.backgroundSize = "auto";
   element.style.backgroundPosition = "center";
   element.style.background = "lightgreen";
-  element.querySelector(".notification-text").innerText = "Added!";
+  const notificationText = element.querySelector(".notification-text");
+  if (notificationText) {
+    notificationText.innerText = "Added!";
+  }
 
   setTimeout(() => {
-    element.querySelector(".notification-text").innerText = "";
+    if (notificationText) {
+      notificationText.innerText = "";
+    }
     element.style.background = "";
     element.style.backgroundColor = "";
     element.style.setProperty(
@@ -108,8 +113,12 @@ function showAdded_addToCartBtn(element) {
   element.style.background = "lightgreen";
 
   setTimeout(() => {
-    element.querySelector(".notification-text-add-to-cart-button").innerText =
-      "";
+    const notificationText = element.querySelector(
+      ".notification-text-add-to-cart-button"
+    );
+    if (notificationText) {
+      notificationText.innerText = "";
+    }
     element.style.background = "";
     element.style.backgroundImage =
       'url("/resources/images/plus-icon-black.png")';
@@ -125,11 +134,16 @@ function showAdded_addToCartBtn(element) {
 
 // Update "Add to Cart" button text
 const addToCart_textChange = document.querySelector(".add-to-cart-wrap");
-addToCart_textChange.addEventListener("click", () => {
-  const addToCartText = addToCart_textChange.querySelector(".add-to-cart-text");
-  addToCartText.textContent = "Added!";
+if (addToCart_textChange) {
+  addToCart_textChange.addEventListener("click", () => {
+    const addToCartText =
+      addToCart_textChange.querySelector(".add-to-cart-text");
+    if (!addToCartText) return;
 
-  setTimeout(() => {
-    addToCartText.textContent = "Add to Cart";
-  }, 1000);
-});
+    addToCartText.textContent = "Added!";
+
+    setTimeout(() => {
+      addToCartText.textContent = "Add to Cart";
+    }, 1000);
+  });
+}

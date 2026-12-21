@@ -1,45 +1,46 @@
 /**
- * This function is responsible for updating the count of a specific product in the cart.
- * It checks if the browser supports the Web Storage API and retrieves the current count for the given product from localStorage.
- * If the count doesn't exist, it sets it to 0.
- * If the count is currently 0, it sets it to 1 and stores it in localStorage.
- * It defines an array of product keys and calculates the total count by summing up the counts for all products.
- * Finally, it updates the HTML element with the id "cart-number" with the total count.
- * The function is called when the page loads.
+ * Counts each product once and refreshes the cart badge from localStorage.
+ * The badge is initialized separately on page load.
  */
-function clickCounter(product) {
-  if (typeof Storage !== "undefined") {
-    let count = Number(localStorage.getItem(`cartCount_${product}`) || 0);
+const cartProductKeys = [
+  "pillow",
+  "rccar",
+  "camera",
+  "potatohead",
+  "makeupone",
+  "beatsbydre",
+  "jblspeaker",
+  "simonrabbit",
+  "truthhoodie",
+  "makeuptwo",
+  "degreaser",
+];
 
-    if (!count) {
-      count = 1;
-      localStorage.setItem(`cartCount_${product}`, count);
-    }
+function updateCartNumber() {
+  const cartNumber = document.getElementById("cart-number");
+  if (!cartNumber || typeof Storage === "undefined") return;
 
-    const productKeys = [
-      "pillow",
-      "rccar",
-      "camera",
-      "potatohead",
-      "makeupone",
-      "beatsbydre",
-      "jblspeaker",
-      "simonrabbit",
-      "truthhoodie",
-      "makeuptwo",
-      "degreaser",
-    ];
+  const totalCount = cartProductKeys.reduce((acc, key) => {
+    const itemCount = Number(localStorage.getItem(`cartCount_${key}`) || 0);
+    return acc + itemCount;
+  }, 0);
 
-    const totalCount = productKeys.reduce((acc, key) => {
-      const itemCount = Number(localStorage.getItem(`cartCount_${key}`) || 0);
-      return acc + itemCount;
-    }, 0);
-
-    document.getElementById("cart-number").innerHTML = totalCount;
-  }
+  cartNumber.innerHTML = totalCount;
 }
 
-window.addEventListener("load", clickCounter);
+function clickCounter(product) {
+  if (typeof Storage === "undefined" || typeof product !== "string") return;
+
+  let count = Number(localStorage.getItem(`cartCount_${product}`) || 0);
+  if (!count) {
+    count = 1;
+    localStorage.setItem(`cartCount_${product}`, count);
+  }
+
+  updateCartNumber();
+}
+
+window.addEventListener("load", updateCartNumber);
 
 /**
  *
@@ -699,11 +700,14 @@ When a user clicks the "Add to cart" button on a product page, this code adds th
 Example: If the product quantity is 2, clicking "Add to cart" will store the value 2 in local storage under the key "count[number]". 
 */
 
-document.querySelector(".add-to-cart-wrap").addEventListener("click", () => {
-  document.querySelectorAll('[id^="productCount"]').forEach((element) => {
-    localStorage.setItem(
-      `count${element.id.replace("productCount", "")}`,
-      element.textContent
-    );
+const addToCartWrap = document.querySelector(".add-to-cart-wrap");
+if (addToCartWrap) {
+  addToCartWrap.addEventListener("click", () => {
+    document.querySelectorAll('[id^="productCount"]').forEach((element) => {
+      localStorage.setItem(
+        `count${element.id.replace("productCount", "")}`,
+        element.textContent
+      );
+    });
   });
-});
+}
