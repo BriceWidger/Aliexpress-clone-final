@@ -27,7 +27,8 @@ function runImageLoader(elements, values = {}) {
   };
   vm.runInNewContext(script, context);
   assert.equal(context.window.onload, originalOnload);
-  listeners.load();
+  assert.equal(listeners.load, undefined);
+  listeners.DOMContentLoaded();
 }
 
 test("loads saved and temporary product images while tolerating absent elements", () => {

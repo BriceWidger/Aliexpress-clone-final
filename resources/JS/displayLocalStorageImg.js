@@ -1,4 +1,4 @@
-window.addEventListener('load', loadImages);
+window.addEventListener('DOMContentLoaded', loadImages);
 
 function loadImages() {
   const products = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
